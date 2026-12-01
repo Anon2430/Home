@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANON2430 · Repositories</title>
+<style>
+:root{--bg:#050d1f;--bg2:#0a1a38;--card:#0b1730;--ink:#eaf6ff;--mute:#8aa6c8;--c1:#7fdcff;--c2:#2aa8f0;--c3:#6a5acd;--line:rgba(127,220,255,.2);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#eef6ff;--bg2:#dcecff;--card:#fff;--ink:#0a1a38;--mute:#46628a;--c1:#0b7fc0;--c2:#1565c0;--c3:#5a4ab8;--line:rgba(21,101,192,.25)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef6ff;--bg2:#dcecff;--card:#fff;--ink:#0a1a38;--mute:#46628a;--c1:#0b7fc0;--c2:#1565c0;--c3:#5a4ab8;--line:rgba(21,101,192,.25)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(1000px 600px at 50% -10%,var(--bg2),var(--bg));background-color:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;font-family:"Courier New",monospace;font-size:13px;color:var(--mute)}
+nav a{color:var(--c1);text-decoration:none;margin-left:16px}
+nav button{background:none;border:1px solid var(--line);color:var(--c1);border-radius:8px;padding:4px 10px;cursor:pointer;margin-left:16px}
+.hero{text-align:center;padding:48px 0 36px}
+.ring{width:190px;height:190px;margin:0 auto 22px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--c1),var(--c3));box-shadow:0 0 50px rgba(42,168,240,.35)}
+.ring>div{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+h1{font-size:clamp(34px,7vw,56px);letter-spacing:.22em;margin:0;font-weight:300;text-shadow:0 0 24px rgba(127,220,255,.4)}
+.tag{color:var(--mute);margin:12px 0 22px;font-family:"Courier New",monospace}
+.btn{display:inline-block;padding:11px 24px;border-radius:999px;background:linear-gradient(90deg,var(--c2),var(--c3));color:#fff;text-decoration:none;font-weight:600;box-shadow:0 0 22px rgba(106,90,205,.4)}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0 18px;flex-wrap:wrap}
+h2{margin:0;font-weight:400;letter-spacing:.12em;font-size:15px;color:var(--c1);text-transform:uppercase}
+input{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:10px;min-width:220px;font:inherit}
+input:focus{outline:2px solid var(--c2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:.2s;position:relative}
+.card:hover{transform:translateY(-4px);border-color:var(--c1);box-shadow:0 8px 30px rgba(42,168,240,.25)}
+.card h3{margin:0 0 6px;font-size:19px;color:var(--c1);font-weight:600}
+.card p{margin:0 0 18px;color:var(--mute);line-height:1.45;flex:1;min-height:42px}
+.meta{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:12px;color:var(--mute)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e44d26;margin-right:6px}
+.empty{display:none;text-align:center;color:var(--mute);padding:30px}
+footer{text-align:center;margin-top:50px;color:var(--mute);font-family:"Courier New",monospace;font-size:12px}
+footer code{color:var(--c1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span>&gt; anon2430<span style="color:var(--c1)">_</span></span><span><a href="https://github.com/Anon2430">GitHub</a><a href="https://github.com/Anon2430?tab=repositories">All repos</a><button id="t" aria-label="Toggle theme">◐</button></span></nav>
+
+<header class="hero">
+<h1>ANON2430</h1>
+<div class="tag">// tools · experiments</div>
+<a class="btn" href="#repos">Browse repositories</a>
+</header>
+
+<section id="repos">
+<div class="bar"><h2>Repositories</h2><input id="q" type="search" placeholder="Filter repositories…" aria-label="Filter repositories"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">No repositories match.</div>
+</section>
+
+<footer></footer>
+</div>
+<script>
+var repos=[
+["CyberSmoot","Life is better with Smoot","HTML"],
+["HouseKeepr","Sadie the Cleaning AI","HTML"],
+["NerdStrength","Train hard. Roll dice. Stay nerdy.","HTML"],
+["ViewTube","Watching numbers behind the content, updated on demand","HTML"],
+["C2S","Concept2 Social Generator","HTML"]
+];
+var g=document.getElementById("grid"),e=document.getElementById("empty");
+function render(list){g.innerHTML="";list.forEach(function(r){
+var a=document.createElement("a");a.className="card";a.href="https://github.com/Anon2430/"+r[0];a.target="_blank";a.rel="noopener";
+a.dataset.s=(r[0]+" "+r[1]).toLowerCase();
+a.innerHTML='<h3></h3><p></p><div class="meta"><span><i class="dot"></i></span><span>View on GitHub ↗</span></div>';
+a.querySelector("h3").textContent=r[0];a.querySelector("p").textContent=r[1];
+a.querySelector(".meta span").append(r[2]);
+g.appendChild(a);});}
+render(repos);
+try{fetch("https://api.github.com/users/Anon2430/repos?per_page=100&sort=updated").then(function(x){if(!x.ok)throw 0;return x.json();}).then(function(d){
+var l=d.filter(function(r){return r.name.toLowerCase()!=="home";}).map(function(r){return [r.name,r.description||"No description",r.language||"\u2014"];});
+if(l.length){render(l);document.querySelector("footer").append(" \u00b7 live from GitHub");}}).catch(function(){});}catch(x){}
+document.getElementById("q").addEventListener("input",function(){
+var v=this.value.toLowerCase().trim(),n=0;
+g.querySelectorAll(".card").forEach(function(c){var m=c.dataset.s.indexOf(v)>-1;c.style.display=m?"":"none";if(m)n++;});
+e.style.display=n?"none":"block";});
+document.getElementById("t").onclick=function(){var r=document.documentElement,l=matchMedia("(prefers-color-scheme: light)").matches;
+var cur=r.getAttribute("data-theme")||(l?"light":"dark");r.setAttribute("data-theme",cur==="dark"?"light":"dark");};
+</script>
+</body>
+</html>
