@@ -66,9 +66,9 @@ var repos=[
 ];
 var g=document.getElementById("grid"),e=document.getElementById("empty");
 function render(list){g.innerHTML="";list.forEach(function(r){
-var a=document.createElement("a");a.className="card";a.href="https://github.com/Anon2430/"+r[0];a.target="_blank";a.rel="noopener";
+var a=document.createElement("a");a.className="card";a.href="https://anon2430.github.io/"+encodeURIComponent(r[0])+"/";a.target="_blank";a.rel="noopener";
 a.dataset.s=(r[0]+" "+r[1]).toLowerCase();
-a.innerHTML='<h3></h3><p></p><div class="meta"><span><i class="dot"></i></span><span>View on GitHub ↗</span></div>';
+a.innerHTML='<h3></h3><p></p><div class="meta"><span><i class="dot"></i></span><span>Open site ↗</span></div>';
 a.querySelector("h3").textContent=r[0];a.querySelector("p").textContent=r[1];
 a.querySelector(".meta span").append(r[2]);
 g.appendChild(a);});}
